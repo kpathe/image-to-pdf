@@ -2,6 +2,8 @@ import type { PageFormat, Orientation } from '../utils/pdfGenerator';
 import { Settings2 } from 'lucide-react';
 
 interface CompressionSettingsProps {
+  title: string;
+  onTitleChange: (val: string) => void;
   quality: number;
   onQualityChange: (val: number) => void;
   pageFormat: PageFormat;
@@ -19,6 +21,8 @@ function qualityLabel(q: number): { text: string; color: string } {
 }
 
 export default function CompressionSettings({
+  title,
+  onTitleChange,
   quality,
   onQualityChange,
   pageFormat,
@@ -35,6 +39,22 @@ export default function CompressionSettings({
         <Settings2 className="w-5 h-5 text-brand-400" />
         <h2 className="text-lg font-semibold">Output Settings</h2>
       </div>
+
+      {/* ── Document Title ────────────────── */}
+      <div className="space-y-2">
+        <label htmlFor="pdf-title-input" className="text-sm font-medium text-surface-200 block">
+          PDF Document Title
+        </label>
+        <input
+          id="pdf-title-input"
+          type="text"
+          value={title}
+          onChange={(e) => onTitleChange(e.target.value)}
+          placeholder="Enter custom PDF title (e.g. My Document)"
+          className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-surface-100 placeholder-surface-200/30 focus:outline-none focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/30 transition-all"
+        />
+      </div>
+
 
       {/* ── Compression Slider ────────────── */}
       <div className="space-y-3">

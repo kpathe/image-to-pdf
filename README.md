@@ -15,6 +15,7 @@ A sleek, client-side web utility that converts and compresses multiple images in
 - **Multi-Image Upload** — Drag & drop or browse to upload PNG, JPG, JPEG, and WebP files
 - **Drag-and-Drop Reordering** — Rearrange page order by dragging thumbnails with visual feedback
 - **Compression Control** — Adjustable quality slider (10%–100%) with real-time quality labels
+- **Custom PDF Title** — Provide a custom title for the PDF metadata and downloaded filename
 - **Page Format Options** — Auto (match image dimensions) or A4 with portrait/landscape orientation
 - **Client-Side PDF Generation** — Powered by jsPDF and HTML5 Canvas; nothing leaves your device
 - **Progress Indicator** — Live progress bar during PDF compilation

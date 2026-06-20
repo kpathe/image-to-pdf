@@ -7,6 +7,7 @@ import { generatePdf, type PageFormat, type Orientation } from './utils/pdfGener
 
 export default function App() {
   const [files, setFiles] = useState<File[]>([]);
+  const [title, setTitle] = useState('');
   const [quality, setQuality] = useState(0.8);
   const [pageFormat, setPageFormat] = useState<PageFormat>('auto');
   const [orientation, setOrientation] = useState<Orientation>('portrait');
@@ -45,6 +46,7 @@ export default function App() {
         quality,
         pageFormat,
         orientation,
+        title: title.trim() || undefined,
         onProgress: (current, total) => setProgress({ current, total }),
       });
 
@@ -52,7 +54,8 @@ export default function App() {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `images-to-pdf-${Date.now()}.pdf`;
+      const sanitizedTitle = title.trim().replace(/[^a-zA-Z0-9_-]/g, '_') || `images-to-pdf-${Date.now()}`;
+      a.download = `${sanitizedTitle}.pdf`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -168,6 +171,8 @@ export default function App() {
           <div className="grid md:grid-cols-2 gap-6 animate-fade-in-up">
             {/* Left: settings */}
             <CompressionSettings
+              title={title}
+              onTitleChange={setTitle}
               quality={quality}
               onQualityChange={setQuality}
               pageFormat={pageFormat}

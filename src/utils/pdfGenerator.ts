@@ -8,8 +8,10 @@ export interface PdfOptions {
   quality: number;       // 0.1 – 1.0
   pageFormat: PageFormat;
   orientation: Orientation;
+  title?: string;
   onProgress?: (current: number, total: number) => void;
 }
+
 
 /**
  * Load a File as an HTMLImageElement.
@@ -67,10 +69,11 @@ const A4_HEIGHT_MM = 297;
  * Generate a PDF from the given images entirely client-side.
  */
 export async function generatePdf(options: PdfOptions): Promise<Blob> {
-  const { images, quality, pageFormat, orientation, onProgress } = options;
+  const { images, quality, pageFormat, orientation, title, onProgress } = options;
 
   // We'll build the PDF page by page
   let pdf: jsPDF | null = null;
+
 
   for (let i = 0; i < images.length; i++) {
     onProgress?.(i, images.length);
@@ -120,5 +123,10 @@ export async function generatePdf(options: PdfOptions): Promise<Blob> {
   }
 
   onProgress?.(images.length, images.length);
+
+  if (pdf && title) {
+    pdf.setProperties({ title });
+  }
+
   return pdf!.output('blob');
 }
